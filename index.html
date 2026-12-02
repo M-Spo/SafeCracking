@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Harmonic Lock — CRO Safe Interface</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="safe-chassis">
+    <!-- Left: CRO Oscilloscope Display -->
+    <section class="cro-housing" aria-label="Oscilloscope Display">
+      <div class="cro-header">
+        <div class="cro-brand">
+          <span class="status-led" id="powerLed"></span>
+          <span class="brand-title">CRO-300 // HARMONIC LOCK</span>
+        </div>
+        <div class="cro-legend">
+          <span class="legend-item legend-target">
+            <i class="legend-swatch"></i> TARGET TRIAD
+          </span>
+          <span class="legend-item legend-user">
+            <i class="legend-swatch"></i> COMPOSITE (Σ)
+          </span>
+        </div>
+      </div>
+
+      <div class="crt-bezel">
+        <div class="crt-screen-wrap">
+          <canvas id="croCanvas"></canvas>
+          <div class="crt-vignette"></div>
+
+          <!-- Minimal scale readouts inside screen corners -->
+          <div class="crt-overlay-top">
+            <span>CH1+2+3: SUM</span>
+            <span>TIMEBASE: 1.0 ms/div</span>
+            <span>VERT: 1.0 V/div</span>
+          </div>
+
+          <div class="crt-overlay-bottom">
+            <span id="matchReadout">SYNC: 0.0%</span>
+            <span class="lock-badge" id="lockBadge">LOCKED // SEALED</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Right: 6-Dial Control Panel -->
+    <aside class="control-panel" aria-label="Wave Generator Controls">
+      <div class="panel-header">
+        <span class="panel-title">SIGNAL SYNTHESIZER</span>
+        <div class="panel-actions">
+          <button type="button" class="btn-tactile" id="audioToggle" aria-pressed="false" title="Toggle audio preview">
+            AUDIO: OFF
+          </button>
+          <button type="button" class="btn-tactile" id="resetBtn" title="Reset all dials">
+            RESET
+          </button>
+        </div>
+      </div>
+
+      <div class="channels-grid">
+        <!-- Wave 1 -->
+        <div class="channel-row" data-wave="0">
+          <div class="channel-label">
+            <span class="ch-tag">WAVE 1</span>
+          </div>
+          <div class="dial-unit">
+            <div class="dial" id="dial-freq-0" role="slider" tabindex="0"
+                 aria-label="Wave 1 Frequency" aria-valuemin="100" aria-valuemax="900" aria-valuenow="200"
+                 data-wave="0" data-param="freq">
+              <div class="dial-cap">
+                <div class="dial-pointer"></div>
+              </div>
+            </div>
+            <div class="dial-meta">
+              <span class="dial-name">FREQ</span>
+              <span class="dial-val" id="val-freq-0">200 Hz</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Wave 2 -->
+        <div class="channel-row" data-wave="1">
+          <div class="channel-label">
+            <span class="ch-tag">WAVE 2</span>
+          </div>
+          <div class="dial-unit">
+            <div class="dial" id="dial-freq-1" role="slider" tabindex="0"
+                 aria-label="Wave 2 Frequency" aria-valuemin="100" aria-valuemax="900" aria-valuenow="300"
+                 data-wave="1" data-param="freq">
+              <div class="dial-cap">
+                <div class="dial-pointer"></div>
+              </div>
+            </div>
+            <div class="dial-meta">
+              <span class="dial-name">FREQ</span>
+              <span class="dial-val" id="val-freq-1">300 Hz</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Wave 3 -->
+        <div class="channel-row" data-wave="2">
+          <div class="channel-label">
+            <span class="ch-tag">WAVE 3</span>
+          </div>
+          <div class="dial-unit">
+            <div class="dial" id="dial-freq-2" role="slider" tabindex="0"
+                 aria-label="Wave 3 Frequency" aria-valuemin="100" aria-valuemax="900" aria-valuenow="700"
+                 data-wave="2" data-param="freq">
+              <div class="dial-cap">
+                <div class="dial-pointer"></div>
+              </div>
+            </div>
+            <div class="dial-meta">
+              <span class="dial-name">FREQ</span>
+              <span class="dial-val" id="val-freq-2">700 Hz</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel-footer">
+        <span class="hint-text">DRAG DIALS OR SCROLL TO TUNE</span>
+      </div>
+    </aside>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
